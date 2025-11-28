@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/forgot.dart';
+import 'package:flutter_application_1/servies.dart';
 import 'package:flutter_application_1/sign.dart';
 
 class Loggin extends StatefulWidget {
@@ -42,7 +43,8 @@ class _LogginState extends State<Loggin> {
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
-              TextField(controller: emailecontroller,
+              TextField(
+                controller: emailecontroller,
                 decoration: InputDecoration(
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4),
@@ -62,7 +64,8 @@ class _LogginState extends State<Loggin> {
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
-              TextField(controller: passwordcontroller,
+              TextField(
+                controller: passwordcontroller,
                 decoration: InputDecoration(
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(4),
@@ -95,7 +98,13 @@ class _LogginState extends State<Loggin> {
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    loggin(
+                      Email: emailecontroller.text,
+                      password: passwordcontroller.text,
+                      context: context,
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.blue,
                     foregroundColor: Colors.white,
