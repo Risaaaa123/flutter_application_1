@@ -1,125 +1,159 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/forgot.dart';
 import 'package:flutter_application_1/login.dart';
+import 'package:flutter_application_1/servies.dart';
 
-class sign extends StatelessWidget {
-  const sign({super.key});
+class Sign extends StatefulWidget {
+  const Sign({super.key});
+
+  @override
+  State<Sign> createState() => _SignState();
+}
+
+class _SignState extends State<Sign> {
+  TextEditingController usernamecontroller = TextEditingController();
+  TextEditingController emailcontroller = TextEditingController();
+  TextEditingController passwordcontroller = TextEditingController();
+  TextEditingController confirmpasswordcontroller = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.only(left: 10, right: 10),
-          child: Column(
-            children: [
-              const SizedBox(height: 20),
-              const Text(
-                "sign up",
+      body: Padding(
+        padding: const EdgeInsets.only(left: 10, right: 10),
+        child: Column(
+          children: [
+            SizedBox(height: 60),
+            Center(
+              child: Text(
+                "Sign Up",
                 style: TextStyle(
-                  color: Color.fromARGB(255, 6, 6, 6),
-                  fontSize: 25,
+                  color: Colors.black,
+                  fontSize: 30,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 15),
-              const Text(
-                "creat an accound,it's free",
-                style: TextStyle(color: Colors.grey),
+            ),
+            SizedBox(height: 10),
+            Center(
+              child: Text(
+                "Create an account,It's a free",
+                style: TextStyle(color: Colors.black, fontSize: 20),
               ),
-              const SizedBox(height: 50),
-              const Align(
-                alignment: Alignment.topLeft,
-                child: Text(
-                  "username",
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-              TextField(
-                decoration: InputDecoration(
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(4),
-                    borderSide: const BorderSide(color: Colors.grey),
-                  ),
-                ),
-              ),
-              SizedBox(height: 20),
-              Align(
-                alignment: Alignment.topLeft,
-                child: Text(
-                  "Email",
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-              TextField(
-                decoration: InputDecoration(
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(4),
-                    borderSide: BorderSide(color: Colors.grey),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(4),
-                    borderSide: BorderSide(color: Colors.black),
-                  ),
-                ),
-              ),
-              Align(
-                alignment: Alignment.topLeft,
-                child: Text(
-                  "password",
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-              TextField(
-                decoration: InputDecoration(
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(4),
-                    borderSide: BorderSide(color: Colors.grey),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(4),
-                    borderSide: BorderSide(color: Colors.black),
-                  ),
-                ),
-              ),
-              GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => Forgot()),
-                  );
-                },
-                child: Align(
-                  alignment: Alignment.bottomRight,
+            ),
+            SizedBox(height: 60),
+            Column(
+              children: [
+                Align(
+                  alignment: Alignment.topLeft,
                   child: Text(
-                    "forgot password?",
-                    style: TextStyle(color: Colors.teal),
+                    "Username",
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
+              ],
+            ),
+            TextField(controller:usernamecontroller ,
+              decoration: InputDecoration(
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(4),
+                  borderSide: BorderSide(color: Colors.black),
+                ),
               ),
-
-              SizedBox(
-                height: 50,
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {
+            ),
+            SizedBox(height: 10),
+            Align(
+              alignment: Alignment.topLeft,
+              child: Text(
+                "Email",
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+            TextField(controller:emailcontroller ,
+              decoration: InputDecoration(
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(4),
+                  borderSide: BorderSide(color: Colors.black),
+                ),
+              ),
+            ),
+            SizedBox(height: 10),
+            Align(
+              alignment: Alignment.topLeft,
+              child: Text(
+                "Password",
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+            TextField(controller: passwordcontroller,
+              decoration: InputDecoration(
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(4),
+                  borderSide: BorderSide(color: Colors.black),
+                ),
+              ),
+            ),
+            SizedBox(height: 10),
+            Align(
+              alignment: Alignment.topLeft,
+              child: Text(
+                "Confirm Password",
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+            TextField(controller:confirmpasswordcontroller ,
+              decoration: InputDecoration(
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(4),
+                  borderSide: BorderSide(color: Colors.black),
+                ),
+              ),
+            ),
+            SizedBox(height: 70),
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: ElevatedButton(
+                onPressed: () {register(username: usernamecontroller.text, Email: emailcontroller.text,  password: passwordcontroller.text, confirmpassword: confirmpasswordcontroller.text, context: context);},
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                ),
+                child: Text("Sign Up"),
+              ),
+            ),
+            SizedBox(height: 50),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Already have an account?",
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(width: 5),
+                GestureDetector(
+                  onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => login()),
+                      MaterialPageRoute(builder: (context) => Loggin()),
                     );
-                  }, child: Text("login",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20),),style: ElevatedButton.styleFrom(backgroundColor: Colors.tealAccent,foregroundColor: Colors.white,side: BorderSide(color:Colors.black),),
+                  },
+                  child: Text(
+                    "Login",
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
-              ),
-              Row(mainAxisAlignment: MainAxisAlignment.center,children: [SizedBox(height: 50),Text("Don't have an account?"),GestureDetector(onTap: () { Navigator.push(context, MaterialPageRoute(builder: (context) => sign()));
-                
-              },)],)
-            ],
-          ),
+              ],
+            ),
+          ],
         ),
       ),
     );
   }
-}
-
-
 }

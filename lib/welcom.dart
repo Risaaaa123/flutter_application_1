@@ -1,29 +1,73 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/login.dart';
+import 'package:flutter_application_1/sign.dart';
 
-class welcome extends StatelessWidget {
-  const welcome({super.key});
+
+class Welcome extends StatelessWidget {
+  const Welcome({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 255, 254, 254),
       body: Center(
+        child: Padding(
+          padding: const EdgeInsets.only(left: 10, right: 10),
           child: Column(
             children: [
-              Text(
-                "welcome",
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 50,
-                  fontWeight: FontWeight.bold,
+              SizedBox(height: 100),
+              Center(
+                child: Text(
+                  "Welcome",
+                  style: TextStyle(
+                    fontSize: 30,
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
-              SizedBox(height:20 ,),
-        Image.network("data:image/png;base64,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")
+              SizedBox(height: 30),
+              Image.asset("assets/phn.png"),
+              SizedBox(height: 50),
+              SizedBox(
+                width: double.infinity,
+                height: 40,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => Loggin()),
+                    );
+                  },
+                  child: Text("Login"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: Colors.black,
+                    side: BorderSide(color: Colors.black),
+                  ),
+                ),
+              ),
+              SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                height: 40,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => Sign()),
+                    );
+                  },
+                  child: Text("Sign up"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    foregroundColor: Colors.white,
+                  ),
+                ),
+              ),
             ],
           ),
         ),
-      
+      ),
     );
   }
 }
